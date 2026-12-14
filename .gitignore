@@ -1,0 +1,23 @@
+# Gradle
+.gradle/
+build/
+bin/
+
+# Java IDE/build output
+.vscode/
+.idea/
+*.iml
+*.class
+*.jar
+*.log
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+.angular/
+.next/
+
+# Environment and local configuration
+.env
+.env.*
+*.local

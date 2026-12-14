@@ -1,0 +1,50 @@
+package com.example.investment.domain.model;
+
+import java.time.Instant;
+import java.util.UUID;
+
+import com.example.investment.domain.enums.DecisionType;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Table;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "approval_decision")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class ApprovalDecision {
+
+    @Id
+    @Column(nullable = false)
+    private UUID id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "investment_application_id", nullable = false)
+    private InvestmentApplication investmentApplication;
+
+    @Column(name = "approver_id ", nullable = false)
+    private UUID approverId;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "decision_type", nullable = false, length = 50)
+    private DecisionType decisionType;
+
+    @Column
+    private String comment;
+
+    @Column(nullable = false)
+    private Instant createdAt;
+}
