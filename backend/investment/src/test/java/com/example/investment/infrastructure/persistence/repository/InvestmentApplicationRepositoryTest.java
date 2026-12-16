@@ -83,8 +83,7 @@ class InvestmentApplicationRepositoryTest {
         investmentApplication.setCurrency(Currency.getInstance("EUR"));
         investmentApplication.setAmountEur(BigDecimal.valueOf(100));
         investmentApplication.setStatus(status);
-        investmentApplication.setRequesterId(Generators.timeBasedEpochGenerator().generate());
-        investmentApplication.setRequesterName("Requester for " + title);
+        investmentApplication.setRequesterId("Requester for " + title);
         investmentApplication.setCostCenter(costCenter);
         investmentApplication.setCreatedAt(createdAt);
         investmentApplication.setUpdatedAt(createdAt);

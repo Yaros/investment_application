@@ -51,7 +51,7 @@ public class OutboxEventRepositoryTest {
     private OutboxEvent createOutboxEvent() {
 
         Notification notification = new Notification(Generators.timeBasedEpochGenerator().generate(),
-                Generators.timeBasedEpochGenerator().generate(),
+                "Approver1",
                 ApplicationStatus.APPROVED,
                 BigDecimal.valueOf(100),
                 "EUR",

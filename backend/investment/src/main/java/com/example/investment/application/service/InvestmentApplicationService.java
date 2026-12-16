@@ -4,6 +4,7 @@ import java.util.UUID;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -15,7 +16,6 @@ import com.example.investment.api.dto.response.ApplicationResponse;
 import com.example.investment.api.mapper.InvestmentApplicationMapper;
 import com.example.investment.domain.enums.ApplicationStatus;
 import com.example.investment.domain.model.InvestmentApplication;
-import com.example.investment.infrastructure.persistence.repository.ApprovalDecisionRepository;
 import com.example.investment.infrastructure.persistence.repository.CostCenterRepository;
 import com.example.investment.infrastructure.persistence.repository.InvestmentApplicationRepository;
 
@@ -33,10 +33,13 @@ public class InvestmentApplicationService {
     private InvestmentApplicationMapper investmentApplicationMapper;
 
     @Transactional
-    public ApplicationResponse createApplication(@Valid @RequestBody CreateApplicationRequest request) {
+    public ApplicationResponse createApplication(CreateApplicationRequest request) {
 
         InvestmentApplication investmentApplication = investmentApplicationMapper.fromCreateRequest(request);
         investmentApplication.setCostCenter(costCenterRepository.getReferenceById(request.costCenterId()));
+
+        String requesterId = SecurityContextHolder.getContext().getAuthentication().getName();
+        investmentApplication.setRequesterId(requesterId);
 
         InvestmentApplication savedApplication = investmentApplicationRepository
                 .save(investmentApplication);
@@ -52,7 +55,7 @@ public class InvestmentApplicationService {
     public ApplicationDetailsResponse getApplicationDetails(UUID id) {
         return investmentApplicationRepository.findById(id)
                 .map(investmentApplicationMapper::toDetailsResponse)
-                .orElseThrow(() -> new IllegalArgumentException("Application not found")); //TODO: Custom exception
+                .orElseThrow(() -> new IllegalArgumentException("Application not found")); // TODO: Custom exception
     }
 
 }

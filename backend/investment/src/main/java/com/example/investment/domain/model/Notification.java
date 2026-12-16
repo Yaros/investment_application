@@ -6,6 +6,6 @@ import java.util.UUID;
 
 import com.example.investment.domain.enums.ApplicationStatus;
 
-public record Notification(UUID applicationId, UUID requesterId, ApplicationStatus status, BigDecimal amount,
+public record Notification(UUID applicationId, String requesterId, ApplicationStatus status, BigDecimal amount,
         String currency, BigDecimal amountEur) implements Serializable {
 }

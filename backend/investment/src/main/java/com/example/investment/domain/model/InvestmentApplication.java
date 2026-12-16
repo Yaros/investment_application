@@ -53,11 +53,8 @@ public class InvestmentApplication extends BaseEntity {
     @Column(nullable = false, length = 50)
     private ApplicationStatus status;
 
-    @Column(name = "requester_id", nullable = false)
-    private UUID requesterId;
-
-    @Column(name = "requester_name", nullable = false, length = 100)
-    private String requesterName;
+    @Column(name = "requester_id", nullable = false, length = 100)
+    private String requesterId;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "cost_center_id", nullable = false)

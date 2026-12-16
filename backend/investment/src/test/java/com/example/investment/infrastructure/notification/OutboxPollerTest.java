@@ -110,7 +110,7 @@ class OutboxPollerTest {
     }
 
     private static OutboxEvent pendingEvent(UUID applicationId, Instant createdAt) {
-        Notification payload = new Notification(applicationId, UUID.randomUUID(), ApplicationStatus.APPROVED,
+        Notification payload = new Notification(applicationId, "Approver1", ApplicationStatus.APPROVED,
                 new BigDecimal("1500.00"), "EUR", new BigDecimal("1500.00"));
         return OutboxEvent.builder()
                 .applicationId(applicationId)

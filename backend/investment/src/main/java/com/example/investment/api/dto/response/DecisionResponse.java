@@ -7,6 +7,6 @@ public record DecisionResponse(
         UUID id,
         String decisionType,
         String comment,
-        String approverName,
+        String approverId,
         Instant createdAt) {
 }

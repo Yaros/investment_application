@@ -23,7 +23,6 @@ public interface InvestmentApplicationMapper {
     @Mapping(target = "amountEur", ignore = true)
     @Mapping(target = "status", constant = "PENDING")
     @Mapping(target = "requesterId", ignore = true)
-    @Mapping(target = "requesterName", ignore = true)
     @Mapping(target = "costCenter", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)

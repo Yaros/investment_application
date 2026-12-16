@@ -32,11 +32,8 @@ public class ApprovalDecision extends BaseEntity {
     @JoinColumn(name = "investment_application_id", nullable = false)
     private InvestmentApplication investmentApplication;
 
-    @Column(name = "approver_id ", nullable = false)
-    private UUID approverId;
-
-    @Column(name = "approver_name", nullable = false, length = 100)
-    private String approverName;
+    @Column(name = "approver_id", nullable = false, length = 100)
+    private String approverId;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "decision_type", nullable = false, length = 50)
