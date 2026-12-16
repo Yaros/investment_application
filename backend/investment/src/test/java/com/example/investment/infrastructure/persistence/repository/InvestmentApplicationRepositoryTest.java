@@ -28,7 +28,7 @@ import com.fasterxml.uuid.Generators;
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 @Testcontainers
 @ActiveProfiles("test-containers-flyway")
-public class InvestmentApplicationRepositoryTest {
+class InvestmentApplicationRepositoryTest {
 
     @Autowired
     private InvestmentApplicationRepository investmentApplicationRepository;
@@ -81,8 +81,10 @@ public class InvestmentApplicationRepositoryTest {
         investmentApplication.setDescription("Description for " + title);
         investmentApplication.setAmount(BigDecimal.valueOf(100));
         investmentApplication.setCurrency(Currency.getInstance("EUR"));
+        investmentApplication.setAmountEur(BigDecimal.valueOf(100));
         investmentApplication.setStatus(status);
         investmentApplication.setRequesterId(Generators.timeBasedEpochGenerator().generate());
+        investmentApplication.setRequesterName("Requester for " + title);
         investmentApplication.setCostCenter(costCenter);
         investmentApplication.setCreatedAt(createdAt);
         investmentApplication.setUpdatedAt(createdAt);

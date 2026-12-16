@@ -18,8 +18,10 @@ CREATE TABLE investment_application (
     description VARCHAR(1024) NOT NULL,
     amount DECIMAL(19, 4) NOT NULL,
     currency VARCHAR(3) NOT NULL,
+    amount_eur DECIMAL(19, 4) NOT NULL,
     status VARCHAR(50) NOT NULL,
     requester_id UUID NOT NULL,
+    requester_name VARCHAR(100) NOT NULL,
     cost_center_id UUID NOT NULL,
     created_at TIMESTAMP NOT NULL,
     updated_at TIMESTAMP NOT NULL,
@@ -29,10 +31,21 @@ CREATE TABLE investment_application (
         REFERENCES cost_center(id)
 );
 
+CREATE INDEX idx_ia_pending_created_at
+    ON investment_application (created_at)
+    WHERE status = 'PENDING';
+CREATE INDEX idx_ia_approved_created_at
+    ON investment_application (created_at)
+    WHERE status = 'APPROVED';
+CREATE INDEX idx_ia_rejected_created_at
+    ON investment_application (created_at)
+    WHERE status = 'REJECTED';
+
 CREATE TABLE approval_decision (
     id UUID PRIMARY KEY,
     investment_application_id UUID NOT NULL,
     approver_id UUID NOT NULL,
+    approver_name VARCHAR(100) NOT NULL,
     decision_type VARCHAR(50) NOT NULL,
     comment VARCHAR(1024),
     created_at TIMESTAMP NOT NULL,
@@ -48,7 +61,9 @@ CREATE TABLE outbox_event (
     event_type      VARCHAR(100) NOT NULL,
     payload         JSONB NOT NULL,
     created_at      TIMESTAMP NOT NULL,
-    sent_at         TIMESTAMP
+    sent_at         TIMESTAMP,
+    CONSTRAINT uc_outbox_event_application_id_event_type
+        UNIQUE (application_id, event_type)
 );
 
 CREATE INDEX idx_outbox_unsent

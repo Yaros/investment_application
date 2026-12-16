@@ -1,4 +1,4 @@
-package com.example.investment.infrastructure.persistence;
+package com.example.investment.infrastructure.persistence.converter;
 
 import java.util.Currency;
 
