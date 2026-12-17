@@ -1,0 +1,42 @@
+<div class="page-heading"><div><a class="back-link" routerLink="/applications">← Back to applications</a><div class="eyebrow">APPLICATION DETAILS</div><h1>Investment application</h1><p class="page-subtitle">Review the request, approval progress and decision history.</p></div>@if (application(); as item) { <span class="status-pill heading-status" [class.pending]="item.status === 'PENDING'" [class.approved]="item.status === 'APPROVED'" [class.rejected]="item.status === 'REJECTED'">{{ statusLabel(item.status) }}</span> }</div>
+
+@if (loading()) { <div class="panel loading-state"><span class="spinner"></span> Loading application…</div> }
+@else if (error()) { <div class="panel error-state"><h2>Unable to load application</h2><p>{{ error() }}</p><button class="secondary-button" type="button" (click)="load()">Try again</button></div> }
+@else if (application(); as item) {
+  <div class="detail-layout">
+    <div class="main-column">
+      <section class="panel summary-panel">
+        <div class="summary-top"><div><div class="record-id">REFERENCE · {{ item.id }}</div><h2>{{ item.title }}</h2></div><span class="status-pill" [class.pending]="item.status === 'PENDING'" [class.approved]="item.status === 'APPROVED'" [class.rejected]="item.status === 'REJECTED'">{{ statusLabel(item.status) }}</span></div>
+        <p class="description">{{ item.description }}</p>
+        <div class="detail-divider"></div>
+        <div class="financial-grid"><div><span class="detail-label">Requested amount</span><strong>{{ item.amount | number:'1.2-2' }} {{ item.currency }}</strong><small>≈ €{{ item.amountEur | number:'1.2-2' }} EUR</small></div><div><span class="detail-label">Required approvals</span><strong>{{ item.requiredApprovals }}</strong><small>Based on EUR equivalent</small></div><div><span class="detail-label">Requester</span><strong>{{ item.requesterId }}</strong><small>Application owner</small></div></div>
+        <div class="detail-divider"></div>
+        <div class="classification-grid"><div><span class="detail-label">Category</span><strong>{{ item.category }}</strong></div><div><span class="detail-label">Cost center</span><strong>{{ item.costCenter }}</strong></div><div><span class="detail-label">Submitted</span><strong>{{ item.createdAt | date:'dd MMM yyyy, HH:mm' }}</strong></div><div><span class="detail-label">Last updated</span><strong>{{ item.updatedAt | date:'dd MMM yyyy, HH:mm' }}</strong></div></div>
+      </section>
+
+      <section class="panel history-panel"><div class="section-heading"><div><h2>Decision history</h2><p>{{ item.decisions.length }} decision{{ item.decisions.length === 1 ? '' : 's' }} recorded</p></div><span class="history-count">{{ approvalCount }} / {{ item.requiredApprovals }} approvals</span></div>
+        @if (item.decisions.length) {
+          <div class="timeline">@for (decision of item.decisions; track decision.id) { <div class="timeline-item"><span class="timeline-marker" [class.approved-marker]="decision.decisionType === 'APPROVE'" [class.rejected-marker]="decision.decisionType === 'REJECT'">{{ decision.decisionType === 'APPROVE' ? '✓' : '×' }}</span><div class="decision-content"><div class="decision-top"><strong>{{ decision.approverId }}</strong><span class="decision-type" [class.approve-text]="decision.decisionType === 'APPROVE'" [class.reject-text]="decision.decisionType === 'REJECT'">{{ decision.decisionType === 'APPROVE' ? 'Approved' : 'Rejected' }}</span></div>@if (decision.comment) { <p class="decision-comment">“{{ decision.comment }}”</p> }<small>{{ decision.createdAt | date:'dd MMM yyyy, HH:mm' }}</small></div></div> }</div>
+        } @else { <div class="history-empty">No decisions have been submitted yet.</div> }
+      </section>
+    </div>
+
+    <aside class="side-column">
+      <section class="panel progress-panel"><h3>Approval progress</h3><div class="progress-number"><strong>{{ approvalCount }}</strong><span>of {{ item.requiredApprovals }} approvals</span></div><div class="progress-track"><div class="progress-fill" [style.width.%]="progressPercent"></div></div><p>{{ item.status === 'APPROVED' ? 'All required approvals have been received.' : item.status === 'REJECTED' ? 'The application was rejected.' : 'Waiting for the required approvals.' }}</p><div class="progress-legend"><span><i class="legend-approved"></i> Approved</span><span><i class="legend-pending"></i> Remaining</span></div></section>
+
+      @if (canDecide) {
+        <section class="panel decision-panel"><div class="decision-panel-heading"><span class="decision-panel-icon">✎</span><div><h3>Submit your decision</h3><p>Review the request and record your decision.</p></div></div><form [formGroup]="decisionForm"><label for="comment">Comment <span>Optional</span></label><textarea id="comment" rows="4" maxlength="1024" formControlName="comment" placeholder="Add a comment for the requester…"></textarea><small class="character-count">{{ decisionForm.controls.comment.value.length }}/1024</small>
+          @if (actionError()) { <div class="error-message" role="alert">{{ actionError() }}</div> }
+          @if (successMessage()) { <div class="success-message" role="status">{{ successMessage() }}</div> }
+          <div class="decision-actions"><button class="reject-button" type="button" (click)="submitDecision('REJECT')" [disabled]="submitting()">Reject</button><button class="approve-button" type="button" (click)="submitDecision('APPROVE')" [disabled]="submitting()">{{ submitting() ? 'Submitting…' : 'Approve' }}</button></div>
+        </form></section>
+      } @else if (item.status !== 'PENDING') {
+        <section class="panel final-state-card"><div class="final-state-icon" [class.final-approved]="item.status === 'APPROVED'" [class.final-rejected]="item.status === 'REJECTED'">{{ item.status === 'APPROVED' ? '✓' : '×' }}</div><h3>Application {{ item.status.toLowerCase() }}</h3><p>This application has reached a final status. No further decisions can be submitted.</p></section>
+      } @else if (hasCurrentUserDecided) {
+        <section class="panel final-state-card"><div class="final-state-icon final-approved">✓</div><h3>Your decision is recorded</h3><p>You have already submitted a decision for this application. You cannot submit another one.</p></section>
+      } @else {
+        <section class="panel final-state-card"><div class="final-state-icon neutral-icon">◷</div><h3>Awaiting approval</h3><p>This application is pending review by authorized approvers.</p></section>
+      }
+    </aside>
+  </div>
+}

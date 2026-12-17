@@ -1,0 +1,41 @@
+<div class="page-heading">
+  <div><div class="eyebrow">OVERVIEW</div><h1>Applications</h1><p class="page-subtitle">Track investment requests and their approval progress.</p></div>
+  @if (auth.currentUser()?.role === 'REQUESTER') {
+    <a class="primary-button create-button" routerLink="/applications/new"><span>＋</span> New application</a>
+  }
+</div>
+
+<div class="stats-row">
+  <div class="stat-card"><div class="stat-icon all-icon">▤</div><div><span>Total applications</span><strong>{{ result()?.totalElements ?? '—' }}</strong></div></div>
+  <div class="stat-card"><div class="stat-icon pending-icon">◷</div><div><span>Current page</span><strong>{{ result() ? result()!.page + 1 : '—' }}<small> / {{ result()?.totalPages ?? 0 }}</small></strong></div></div>
+  <div class="stat-card"><div class="stat-icon review-icon">✓</div><div><span>Your role</span><strong class="role-value">{{ auth.currentUser()?.role === 'APPROVER' ? 'Approver' : 'Requester' }}</strong></div></div>
+</div>
+
+<div class="panel applications-panel">
+  <div class="panel-heading"><div><h2>All applications</h2><p>Browse and review investment requests.</p></div>
+    <label class="filter-control"><span>Status</span><select [value]="statusFilter()" (change)="setStatus($any($event.target).value)"><option value="">All statuses</option><option value="PENDING">Pending</option><option value="APPROVED">Approved</option><option value="REJECTED">Rejected</option></select></label>
+  </div>
+
+  @if (error()) { <div class="inline-error" role="alert">{{ error() }} <button type="button" (click)="load()">Retry</button></div> }
+  @if (loading()) { <div class="loading-state"><span class="spinner"></span> Loading applications…</div> }
+  @else if (result()?.content?.length) {
+    <div class="table-scroll"><table><thead><tr><th>APPLICATION</th><th>CATEGORY / COST CENTER</th><th>AMOUNT</th><th>APPROVALS</th><th>STATUS</th><th>SUBMITTED</th><th></th></tr></thead>
+      <tbody>
+        @for (item of result()!.content; track item.id) {
+          <tr>
+            <td><a class="application-title" [routerLink]="['/applications', item.id]">{{ item.title }}</a><span class="secondary-line">{{ item.id.slice(0, 8) }}…</span></td>
+            <td><span class="primary-cell">{{ item.category }}</span><span class="secondary-line">{{ item.costCenter }}</span></td>
+            <td><span class="amount-cell">{{ item.amount | number:'1.2-2' }} {{ item.currency }}</span><span class="secondary-line">≈ €{{ item.amountEur | number:'1.2-2' }}</span></td>
+            <td><span class="approval-count">{{ item.requiredApprovals }} required</span></td>
+            <td><span class="status-pill" [class.pending]="item.status === 'PENDING'" [class.approved]="item.status === 'APPROVED'" [class.rejected]="item.status === 'REJECTED'">{{ statusLabel(item.status) }}</span></td>
+            <td class="date-cell">{{ item.createdAt | date:'dd MMM yyyy' }}</td>
+            <td><a class="row-link" [routerLink]="['/applications', item.id]" aria-label="View application">→</a></td>
+          </tr>
+        }
+      </tbody>
+    </table></div>
+    <div class="pagination"><span>Showing <strong>{{ result()!.totalElements === 0 ? 0 : page() * pageSize + 1 }}–{{ page() * pageSize + result()!.content.length }}</strong> of <strong>{{ result()!.totalElements }}</strong> applications</span><div class="pagination-actions"><button type="button" (click)="previousPage()" [disabled]="result()!.first">← Previous</button><span>Page {{ result()!.page + 1 }} of {{ result()!.totalPages }}</span><button type="button" (click)="nextPage()" [disabled]="result()!.last">Next →</button></div></div>
+  } @else if (!error()) {
+    <div class="empty-state"><div class="empty-icon">▤</div><h3>No applications found</h3><p>{{ statusFilter() ? 'Try changing the status filter.' : 'There are no investment applications yet.' }}</p>@if (auth.currentUser()?.role === 'REQUESTER') { <a routerLink="/applications/new" class="text-link">Create your first application →</a> }</div>
+  }
+</div>

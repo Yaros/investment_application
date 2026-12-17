@@ -1,0 +1,31 @@
+<div class="login-page">
+  <div class="login-decoration decoration-one"></div><div class="login-decoration decoration-two"></div>
+  <div class="login-card">
+    <div class="login-brand"><span class="brand-mark">ID</span><div><strong>Investment Desk</strong><small>Approval workspace</small></div></div>
+    <div class="welcome-label">WELCOME BACK</div>
+    <h1>Sign in to your<br>workspace</h1>
+    <p class="intro">Choose a demo account to access the investment approval workspace.</p>
+
+    <label for="username">Select user</label>
+    <div class="select-wrap">
+      <select id="username" [ngModel]="selectedUsername()" (ngModelChange)="selectedUsername.set($event)" [disabled]="loadingUsers() || submitting()">
+        @for (user of users(); track user.username) {
+          <option [value]="user.username">{{ user.username }} · {{ user.role }}</option>
+        }
+      </select>
+      <span class="select-chevron">⌄</span>
+    </div>
+
+    @if (selectedUsername()) {
+      @let selected = selectedUser();
+      <div class="role-hint"><span class="role-icon">{{ selected?.role === 'APPROVER' ? '✓' : '＋' }}</span><span><strong>{{ selected?.role === 'APPROVER' ? 'Approver access' : 'Requester access' }}</strong><small>{{ selected?.role === 'APPROVER' ? 'Review and decide on investment applications.' : 'Create and track your investment applications.' }}</small></span></div>
+    }
+
+    @if (error()) { <div class="error-message" role="alert">{{ error() }}</div> }
+    <button class="primary-button sign-in-button" type="button" (click)="login()" [disabled]="loadingUsers() || submitting() || !selectedUsername()">
+      @if (submitting()) { Signing in… } @else if (loadingUsers()) { Loading users… } @else { Continue <span>→</span> }
+    </button>
+    <div class="login-footer"><span class="lock-icon">▣</span> Secure access · Demo authentication</div>
+  </div>
+  <div class="login-copyright">INVESTMENT MANAGEMENT PLATFORM <span>•</span> INTERNAL DEMO</div>
+</div>
