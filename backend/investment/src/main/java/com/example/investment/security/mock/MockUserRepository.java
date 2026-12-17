@@ -15,7 +15,9 @@ public class MockUserRepository {
             "requester1", UserRole.REQUESTER,
             "requester2", UserRole.REQUESTER,
             "approver1", UserRole.APPROVER,
-            "approver2", UserRole.APPROVER);
+            "approver2", UserRole.APPROVER,
+            "approver3", UserRole.APPROVER,
+            "approver4", UserRole.APPROVER);
 
     public Optional<UserRole> findRole(String username) {
         return Optional.ofNullable(users.get(username));

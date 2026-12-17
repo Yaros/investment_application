@@ -86,10 +86,12 @@ public class ApprovalService {
                     savedApplication.getId(),
                     savedApplication.getRequesterId(),
                     savedApplication.getStatus(),
-                    savedApplication.getAmount(), savedApplication.getCurrency().getCurrencyCode(),
+                    savedApplication.getAmount(),
+                    savedApplication.getCurrency().getCurrencyCode(),
                     savedApplication.getAmountEur());
 
             OutboxEvent outboxEvent = OutboxEvent.builder()
+                    .applicationId(savedApplication.getId())
                     .eventType(savedApplication.getStatus() == ApplicationStatus.APPROVED
                             ? EventType.INVESTMENT_APPLICATION_APPROVED
                             : EventType.INVESTMENT_APPLICATION_REJECTED)

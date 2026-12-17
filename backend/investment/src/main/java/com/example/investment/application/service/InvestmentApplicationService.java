@@ -17,6 +17,7 @@ import com.example.investment.api.dto.response.ApplicationResponse;
 import com.example.investment.api.exception.AmountNotValidException;
 import com.example.investment.api.exception.ConversionRateNotFoundException;
 import com.example.investment.api.exception.InvestmentApplicationNotFoundException;
+import com.example.investment.api.exception.UnknownCurrencyCodeException;
 import com.example.investment.api.mapper.InvestmentApplicationMapper;
 import com.example.investment.application.port.CurrencyExchangeService;
 import com.example.investment.domain.enums.ApplicationStatus;
@@ -45,14 +46,21 @@ public class InvestmentApplicationService {
     @Transactional
     public ApplicationResponse createApplication(CreateApplicationRequest request) {
 
-        validateAmount(request.amount(), Currency.getInstance(request.currency()));
+        Currency currency = null;
+        try {
+            currency = Currency.getInstance(request.currency());
+        } catch (IllegalArgumentException IAEx) {
+            throw new UnknownCurrencyCodeException("Unknown currency code " + request.currency());
+        }
+
+        validateAmount(request.amount(), currency);
 
         BigDecimal amountEur = request.amount();
 
-        if (!EUR_CURRENCY.getCurrencyCode().equals(request.currency())) {
+        if (!EUR_CURRENCY.getCurrencyCode().equals(currency.getCurrencyCode())) {
             amountEur = currencyExchangeService.convert(
                     request.amount(),
-                    Currency.getInstance(request.currency()),
+                    currency,
                     EUR_CURRENCY);
 
             if (amountEur == null) {
@@ -77,7 +85,9 @@ public class InvestmentApplicationService {
         String requesterId = SecurityContextHolder.getContext().getAuthentication().getName();
         investmentApplication.setRequesterId(requesterId);
 
-        investmentApplication.setCreatedAt(Instant.now());
+        Instant now = Instant.now();
+        investmentApplication.setCreatedAt(now);
+        investmentApplication.setUpdatedAt(now);
 
         InvestmentApplication savedApplication = investmentApplicationRepository
                 .save(investmentApplication);

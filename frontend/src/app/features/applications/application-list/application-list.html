@@ -25,7 +25,7 @@
           <tr>
             <td><a class="application-title" [routerLink]="['/applications', item.id]">{{ item.title }}</a><span class="secondary-line">{{ item.id.slice(0, 8) }}…</span></td>
             <td><span class="primary-cell">{{ item.category }}</span><span class="secondary-line">{{ item.costCenter }}</span></td>
-            <td><span class="amount-cell">{{ item.amount | number:'1.2-2' }} {{ item.currency }}</span><span class="secondary-line">≈ €{{ item.amountEur | number:'1.2-2' }}</span></td>
+            <td><span class="amount-cell">{{ item.amount | currency: item.currency: '' }} {{ item.currency }}</span><span class="secondary-line">≈ €{{ item.amountEur | currency: 'EUR': '' }}</span></td>
             <td><span class="approval-count">{{ item.requiredApprovals }} required</span></td>
             <td><span class="status-pill" [class.pending]="item.status === 'PENDING'" [class.approved]="item.status === 'APPROVED'" [class.rejected]="item.status === 'REJECTED'">{{ statusLabel(item.status) }}</span></td>
             <td class="date-cell">{{ item.createdAt | date:'dd MMM yyyy' }}</td>

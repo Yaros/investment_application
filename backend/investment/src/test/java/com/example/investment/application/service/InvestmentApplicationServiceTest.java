@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -36,6 +37,7 @@ import com.example.investment.api.dto.response.ApplicationResponse;
 import com.example.investment.api.exception.AmountNotValidException;
 import com.example.investment.api.exception.ConversionRateNotFoundException;
 import com.example.investment.api.exception.InvestmentApplicationNotFoundException;
+import com.example.investment.api.exception.UnknownCurrencyCodeException;
 import com.example.investment.api.mapper.InvestmentApplicationMapper;
 import com.example.investment.application.port.CurrencyExchangeService;
 import com.example.investment.domain.enums.ApplicationStatus;
@@ -157,6 +159,22 @@ class InvestmentApplicationServiceTest {
 
         assertThatThrownBy(() -> service.createApplication(request))
                 .isInstanceOf(ConversionRateNotFoundException.class);
+
+        verifyNoInteractions(
+                investmentApplicationRepository,
+                costCenterRepository,
+                investmentApplicationMapper,
+                approvalPolicy);
+    }
+
+    @Test
+    void shouldThrowWhenUnknownCurrencyCode() {
+
+        BigDecimal amount = new BigDecimal("1000.00");
+        CreateApplicationRequest request = mockRequest("AAA", amount);
+
+        assertThatThrownBy(() -> service.createApplication(request))
+                .isInstanceOf(UnknownCurrencyCodeException.class);
 
         verifyNoInteractions(
                 investmentApplicationRepository,
@@ -332,7 +350,7 @@ class InvestmentApplicationServiceTest {
 
         CreateApplicationRequest request = mock(CreateApplicationRequest.class);
 
-        when(request.amount()).thenReturn(amount);
+        lenient().when(request.amount()).thenReturn(amount);
         when(request.currency()).thenReturn(currency);
 
         return request;

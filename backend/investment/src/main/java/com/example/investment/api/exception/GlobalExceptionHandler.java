@@ -87,6 +87,17 @@ public class GlobalExceptionHandler {
                 ex.getMessage());
     }
 
+    @ExceptionHandler(UnknownCurrencyCodeException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleConversionRateNotFound(UnknownCurrencyCodeException ex) {
+
+        log.warn("Unknown currency code: {}", ex.getMessage());
+
+        return new ErrorResponse(
+                "UNKOWN_CURRENCY_CODE",
+                ex.getMessage());
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ValidationErrorResponse handleValidation(MethodArgumentNotValidException ex) {
