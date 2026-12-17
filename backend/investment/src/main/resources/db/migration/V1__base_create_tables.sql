@@ -20,6 +20,7 @@ CREATE TABLE investment_application (
     currency VARCHAR(3) NOT NULL,
     amount_eur DECIMAL(19, 4) NOT NULL,
     status VARCHAR(50) NOT NULL,
+    required_approvals INT NOT NULL,
     requester_id VARCHAR(100) NOT NULL,
     cost_center_id UUID NOT NULL,
     created_at TIMESTAMP NOT NULL,
@@ -50,7 +51,10 @@ CREATE TABLE approval_decision (
 
     CONSTRAINT fk_approval_decision_investment_application 
         FOREIGN KEY (investment_application_id)
-        REFERENCES investment_application(id)
+        REFERENCES investment_application(id),
+
+    CONSTRAINT uc_approval_decision_investment_application_id_approver_id
+        UNIQUE (investment_application_id, approver_id)        
 );
 
 CREATE TABLE outbox_event (

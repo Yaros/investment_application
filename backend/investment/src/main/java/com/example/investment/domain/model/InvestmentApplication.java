@@ -5,7 +5,6 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Currency;
 import java.util.List;
-import java.util.UUID;
 
 import com.example.investment.domain.enums.ApplicationStatus;
 
@@ -52,6 +51,9 @@ public class InvestmentApplication extends BaseEntity {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 50)
     private ApplicationStatus status;
+
+    @Column(name = "required_approvals", nullable = false)
+    private int requiredApprovals;
 
     @Column(name = "requester_id", nullable = false, length = 100)
     private String requesterId;

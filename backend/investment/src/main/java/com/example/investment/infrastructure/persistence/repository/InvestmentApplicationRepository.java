@@ -21,4 +21,6 @@ public interface InvestmentApplicationRepository extends JpaRepository<Investmen
     Optional<InvestmentApplication> findByIdForUpdate(UUID id);
 
     Page<InvestmentApplication> findByStatusOrderByCreatedAtDesc(ApplicationStatus status, Pageable pageable);
+
+    Page<InvestmentApplication> findAllByOrderByCreatedAtDesc(Pageable pageable);
 }

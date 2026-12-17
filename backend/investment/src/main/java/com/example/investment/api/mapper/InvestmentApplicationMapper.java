@@ -1,5 +1,6 @@
 package com.example.investment.api.mapper;
 
+import org.mapstruct.InjectionStrategy;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
@@ -8,7 +9,7 @@ import com.example.investment.api.dto.response.ApplicationDetailsResponse;
 import com.example.investment.api.dto.response.ApplicationResponse;
 import com.example.investment.domain.model.InvestmentApplication;
 
-@Mapper(componentModel = "spring", uses = DecisionMapper.class)
+@Mapper(componentModel = "spring", uses = DecisionMapper.class, injectionStrategy = InjectionStrategy.CONSTRUCTOR)
 public interface InvestmentApplicationMapper {
 
     @Mapping(target = "costCenter", source = "costCenter.name")
@@ -27,5 +28,6 @@ public interface InvestmentApplicationMapper {
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
     @Mapping(target = "approvalDecisions", ignore = true)
+    @Mapping(target = "requiredApprovals", ignore = true)
     InvestmentApplication fromCreateRequest(CreateApplicationRequest request);
 }

@@ -1,7 +1,6 @@
 package com.example.investment.domain.model;
 
 import java.time.Instant;
-import java.util.UUID;
 
 import com.example.investment.domain.enums.DecisionType;
 

@@ -44,12 +44,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         try {
 
-            //TODO: remove this check when implementing security for the endpoints
-            // if (!jwtService.isValid(token)) {
-            //     filterChain.doFilter(request, response);
-            //     return;
-            // }
-
             String username = jwtService.extractUsername(token);
             String role = jwtService.extractRole(token);
 

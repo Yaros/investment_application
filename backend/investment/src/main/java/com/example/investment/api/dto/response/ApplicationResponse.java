@@ -12,6 +12,7 @@ public record ApplicationResponse(
         String currency,
         BigDecimal amountEur,
         String status,
+        int requiredApprovals,
         String requesterId,
         String costCenter,
         String category,

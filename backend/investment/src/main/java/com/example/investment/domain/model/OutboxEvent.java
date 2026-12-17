@@ -40,7 +40,6 @@ public class OutboxEvent extends BaseEntity {
     @Type(value = JsonBinaryType.class)
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "payload", nullable = false, columnDefinition = "jsonb")
-
     private Notification payload;
 
     @Column(nullable = false)
