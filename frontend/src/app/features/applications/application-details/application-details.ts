@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { DatePipe, DecimalPipe, CurrencyPipe } from '@angular/common';
+import { DatePipe, CurrencyPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ApplicationService } from '../application.service';
@@ -9,7 +9,7 @@ import { getApiErrorMessage } from '../../../shared/utils/api-error';
 
 @Component({
   selector: 'app-application-details',
-  imports: [DatePipe, DecimalPipe, CurrencyPipe, RouterLink, ReactiveFormsModule],
+  imports: [DatePipe, CurrencyPipe, RouterLink, ReactiveFormsModule],
   templateUrl: './application-details.html',
   styleUrl: './application-details.scss',
 })

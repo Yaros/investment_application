@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { DatePipe, DecimalPipe, CurrencyPipe } from '@angular/common';
+import { DatePipe, CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ApplicationService } from '../application.service';
 import { ApplicationResponse, ApplicationStatus, PageResponse } from '../../../shared/models/application.model';
@@ -8,7 +8,7 @@ import { getApiErrorMessage } from '../../../shared/utils/api-error';
 
 @Component({
   selector: 'app-application-list',
-  imports: [DatePipe, DecimalPipe, CurrencyPipe, RouterLink],
+  imports: [DatePipe, CurrencyPipe, RouterLink],
   templateUrl: './application-list.html',
   styleUrl: './application-list.scss',
 })
